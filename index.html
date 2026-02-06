@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pro Card UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Dark Mode Toggle -->
+<div class="toggle" onclick="toggleMode()">🌙</div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<div class="container">
+
+  <div class="card card1" data-tilt>
+    <div class="icon">
+      <img src="html.png">
+    </div>
+    <h2>Introduction to HTML</h2>
+    <p>HTML is used to create and structure web pages.</p>
+    <button onclick="openPage('https://www.w3schools.com/html/')">Learn</button>
+  </div>
+
+  <div class="card card2" data-tilt>
+    <div class="icon">
+      <img src="css.png">
+    </div>
+    <h2>Introduction to CSS</h2>
+    <p>CSS styles web pages with layout, colors, fonts.</p>
+    <button onclick="openPage('https://www.w3schools.com/css/')">Learn</button>
+  </div>
+
+  <div class="card card3" data-tilt>
+    <div class="icon">
+      <img src="javascript.png">
+    </div>
+    <h2>Introduction to JavaScript</h2>
+    <p>JavaScript adds interactivity and dynamic behavior.</p>
+    <button onclick="openPage('https://www.w3schools.com/js/')">Learn</button>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+<script>
+VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+  max: 15,
+  speed: 400,
+  glare: true,
+  "max-glare": 0.3,
+});
+
+/* Open new page */
+function openPage(link){
+  window.open(link, "_blank");
+}
+
+/* Dark Mode */
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+/* Scroll Animation */
+const cards = document.querySelectorAll(".card");
+window.addEventListener("scroll", () => {
+  cards.forEach(card => {
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50){
+      card.classList.add("show");
+    }
+  });
+});
+
+/* Floating particles */
+const particles = document.getElementById("particles");
+for(let i=0;i<30;i++){
+  let span = document.createElement("span");
+  span.style.left = Math.random()*100+"%";
+  span.style.animationDuration = (Math.random()*10+5)+"s";
+  particles.appendChild(span);
+}
+</script>
+
+</body>
+</html>
